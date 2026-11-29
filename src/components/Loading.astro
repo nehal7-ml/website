@@ -97,17 +97,17 @@
 
 <style>
   .animate-hammer-hit {
-    animation: hammer-hit 1.4s ease-in-out infinite;
+    animation: hammer-hit 1.2s ease-in-out infinite;
+    transform-origin: bottom left;
   }
 
   @keyframes hammer-hit {
     0%,
-    60%,
     100% {
-      transform: translateY(0);
+      transform: rotate(1deg);
     }
-    30% {
-      transform: translateY(20px);
+    50% {
+      transform: rotate(60deg);
     }
   }
 
