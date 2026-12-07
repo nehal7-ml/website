@@ -99,12 +99,99 @@ code {
   --color-accent-dark: #94a3b8;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Forge hammer loading animation (coming-soon) */
+.loading-svg {
+  position: relative;
+  width: 260px;
+  aspect-ratio: 1408 / 768;
+  pointer-events: none;
+}
+
+.loading-svg .hammer-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#hammer-u-hammer {
+  transform: translate(1105px, 242px) rotate(0deg) translate(-1105px, -242px);
+  animation: hammer-swing 1.4s ease-in infinite;
+}
+
+@keyframes hammer-swing {
+  0% {
+    transform: translate(1105px, 242px) rotate(-25deg) translate(-1105px, -242px);
+  }
+  52% {
+    transform: translate(1105px, 242px) rotate(25deg) translate(-1105px, -242px);
+  }
+  85% {
+    transform: translate(1105px, 242px) rotate(25deg) translate(-1105px, -242px);
+    animation-timing-function: ease;
+  }
+  100% {
+    transform: translate(1105px, 242px) rotate(-25deg) translate(-1105px, -242px);
+  }
+}
+
+#hammer-u-spark-start,
+#hammer-u-spark-1,
+#hammer-u-spark-mid,
+#hammer-u-spark-end,
+#hammer-u-spark-2,
+#hammer-u-spark-3,
+#hammer-u-spark-4 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#hammer-u-spark-start {
+  animation: spark-burst 1.4s linear infinite 0s;
+}
+
+#hammer-u-spark-1 {
+  animation: spark-burst 1.4s linear infinite 0.06s;
+}
+
+#hammer-u-spark-2 {
+  animation: spark-burst 1.4s linear infinite 0.12s;
+}
+
+#hammer-u-spark-3 {
+  animation: spark-burst 1.4s linear infinite 0.18s;
+}
+
+#hammer-u-spark-mid {
+  animation: spark-burst 1.4s linear infinite 0.24s;
+}
+
+#hammer-u-spark-4 {
+  animation: spark-burst 1.4s linear infinite 0.3s;
+}
+
+#hammer-u-spark-end {
+  animation: spark-burst 1.4s linear infinite 0.36s;
+}
+
+@keyframes spark-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  14% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
   }
 }
