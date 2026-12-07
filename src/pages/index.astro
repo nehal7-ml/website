@@ -92,15 +92,4 @@ if (!ready) return Astro.rewrite("/coming-soon");
   }
 </style>
 
-<script>
-  // Hide loading overlay after first paint — the site is already rendered
-  // on the server, so this fade-out is imperceptible (< 50ms) and adds zero
-  // network cost or layout thrash. The 300ms transition is purely aesthetic.
-  requestAnimationFrame(() => {
-    const overlay = document.querySelector(".loading-svg");
-    if (overlay) {
-      overlay.setAttribute("style", "opacity: 0");
-      setTimeout(() => overlay.remove(), 350);
-    }
-  });
-</script>
+
