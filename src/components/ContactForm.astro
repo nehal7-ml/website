@@ -1,4 +1,6 @@
 ---
+import hammerSvg from "../assets/Hammer.svg?raw";
+
 interface Props {
   accessKey?: string;
 }
@@ -11,6 +13,16 @@ const isConfigured = !!accessKey;
   <div
     class="font-poppins relative overflow-hidden rounded-2xl border border-white/5 bg-slate-900/40 p-6 shadow-2xl backdrop-blur-md md:p-10"
   >
+    <!-- Forge hammer loading overlay -->
+    <div
+      id="contact-loading"
+      class="absolute inset-0 z-30 overflow-hidden rounded-2xl bg-slate-900/70 backdrop-blur-sm md:rounded-3xl is-hidden"
+    >
+      <div class="loading-svg">
+        <div class="hammer-svg" set:html={hammerSvg} />
+      </div>
+    </div>
+
     <!-- Configuration Warning (if access key is missing) -->
     {
       !isConfigured && (
@@ -211,6 +223,12 @@ const isConfigured = !!accessKey;
   }
 </script>
 <style>
+  #contact-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   #contact-submit:active {
     transition: none;
     box-shadow:
@@ -223,6 +241,8 @@ const isConfigured = !!accessKey;
   const initContactForm = () => {
     const form = document.getElementById("contact-form") as HTMLFormElement;
     if (!form) return;
+
+    const loadingEl = document.getElementById("contact-loading");
 
     // Spark logic for the submit button
     const triggerSparks = () => {
@@ -371,6 +391,7 @@ const isConfigured = !!accessKey;
       const formData = new FormData(form);
       if (!validateForm(formData)) return;
 
+      loadingEl?.classList.remove("is-hidden");
       submitButton.disabled = true;
       const originalText = submitButton.innerHTML;
       submitButton.innerHTML = `Sending...`;
@@ -394,6 +415,7 @@ const isConfigured = !!accessKey;
         console.debug("Error submitting form", error);
         errorMessage?.classList.remove("hidden");
       } finally {
+        loadingEl?.classList.add("is-hidden");
         submitButton.disabled = false;
         submitButton.innerHTML = originalText;
       }
